@@ -1,0 +1,15 @@
+---
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+const numbers = [['12', 50, 24], ['3', 82, 54.5], ['6', 50, 86], ['9', 18, 54.5]] as const;
+---
+<div class="w w-clock" style="--tilt: 3deg" tabindex="0" role="group" aria-label="Clock widget showing Charlottesville time">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="49" fill="#fbfbfc" />
+    <g stroke="#111">{ticks.map((i) => <line x1="50" y1="5" x2="50" y2={i % 5 ? 7 : 10} stroke-width={i % 5 ? 0.7 : 1.7} transform={`rotate(${i * 6} 50 50)`} />)}</g>
+    <g fill="#111" font-size="11.5" font-weight="700" text-anchor="middle">{numbers.map(([n, x, y]) => <text x={x} y={y}>{n}</text>)}</g>
+    <line class="hour" x1="50" y1="57" x2="50" y2="26" stroke="#111" stroke-width="4" stroke-linecap="round" />
+    <line class="minute" x1="50" y1="58" x2="50" y2="12" stroke="#111" stroke-width="2.8" stroke-linecap="round" />
+    <line class="second" x1="50" y1="62" x2="50" y2="9" stroke="#2f62ff" stroke-width="1.2" />
+    <circle cx="50" cy="50" r="2.6" fill="#2f62ff" />
+  </svg>
+</div>

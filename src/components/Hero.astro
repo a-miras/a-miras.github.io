@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/angel-cutout.png';
+import { site } from '../site';
+import '../styles/widgets.css';
+import NestorWidget from './widgets/NestorWidget.astro';
+import KalshiWidget from './widgets/KalshiWidget.astro';
+import ClockWidget from './widgets/ClockWidget.astro';
+import SizeWidget from './widgets/SizeWidget.astro';
+---
+<header>
+  <div class="say">
+    <h1>{site.name}</h1>
+    <p class="intro">{site.intro}</p>
+    <p class="looking">{site.lookingFor}</p>
+    <div class="links">
+      <a class="button" href={site.resume} download>Resume</a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href="#contact">Email</a>
+    </div>
+  </div>
+  <Picture src={photo} formats={['avif']} fallbackFormat="webp" widths={[430, 700, 1030]} sizes="(max-width: 900px) min(94vw, 430px), 640px"
+    alt="Angel Miras, smiling with arms crossed, in a navy blazer." loading="eager" fetchpriority="high" pictureAttributes={{ class: 'photo' }} />
+  <div class="ws">
+    <NestorWidget />
+    <KalshiWidget />
+    <ClockWidget />
+    <SizeWidget />
+  </div>
+</header>
+<div class="seam"></div>
+
+<script>
+  import '../scripts/widgets';
+</script>
+
+<style>
+  header {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 40px; align-items: center;
+    height: clamp(680px, 100svh, 940px); max-width: 1360px; margin: auto; padding: 0 32px 60px;
+  }
+  .say { position: relative; z-index: 2; grid-column: 1; }
+  h1 { max-width: 5em; margin-left: -0.04em; font-size: clamp(46px, 8.2vw, 122px); font-weight: 900; }
+  .intro, .looking { max-width: 23em; }
+  .intro { margin-top: 28px; font-size: 19px; }
+  .looking { font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 26px; }
+  .links a { padding: 10px 0; }
+  .links .button { padding: 12px 26px; border-radius: 99px; background: #fff; color: #0a1c7a; font-weight: 700; text-decoration: none; }
+  .links .button:hover { background: #dfe8ff; }
+
+  header :global(.photo img) {
+    position: absolute; bottom: 0; left: calc(50% + 40px); translate: -50% 0; z-index: 1;
+    width: auto; height: 92%; max-width: none;
+    filter: drop-shadow(0 0 46px rgb(120 165 255 / 0.35));
+  }
+  .say, .ws, header :global(.photo) { grid-row: 1; }
+  header :global(.photo) { grid-column: 1; }
+  .ws { position: relative; z-index: 3; grid-column: 2; }
+
+  /* The strip of stitched denim */
+  .seam {
+    position: relative; z-index: 4; height: 44px;
+    background: #2b4a96 url('/denim.webp');
+    box-shadow: 0 -10px 30px rgb(0 2 30 / 0.55), 0 14px 34px rgb(0 2 30 / 0.6);
+  }
+  .seam::after { content: ''; position: absolute; inset: 8px 0; border-block: 3px dashed var(--gold); }
+
+  @media (max-width: 900px) {
+    header { display: block; height: auto; padding: 30px 20px 0; }
+    h1 { font-size: clamp(44px, 14.5vw, 100px); }
+    .intro, .looking { max-width: 34em; }
+    .links { gap: 8px 17px; }
+    .links .button { padding: 11px 20px; }
+    header :global(.photo img) { position: relative; left: 50%; width: min(94%, 430px); height: auto; margin-top: 6px; }
+    .ws { margin: -70px auto 34px; justify-content: center; }
+  }
+</style>

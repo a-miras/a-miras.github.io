@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Parts from './Parts.astro';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { id, data } = Astro.props.project;
+const shape = data.image ? data.imageShape : 'plain';
+---
+<article class={`window ${shape}`}>
+  <div class="text">
+    <h3>{data.title}</h3>
+    {data.summary.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="tech">{data.tech}</p>
+    <p class="more">
+      <a href={`/projects/${id}/`}>More about {data.title}</a>
+      {data.links.map((link) => <a href={link.url}>{link.label}</a>)}
+    </p>
+    <Parts parts={data.parts} />
+  </div>
+  {data.image && (
+    <div class="picture">
+      <Image src={data.image} alt={data.imageAlt!} widths={shape === 'wide' ? [400, 800, 1200, 1800] : [260, 520]}
+        sizes={shape === 'wide' ? '(max-width: 900px) 92vw, 760px' : '(max-width: 900px) 60vw, 330px'} />
+    </div>
+  )}
+</article>
+
+<style>
+  article { flex: 1 1 420px; }
+  h3 { margin-bottom: 14px; font-size: 27px; font-weight: 700; }
+  .more { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .picture :global(img) { width: 100%; }
+
+  .wide { flex-basis: 100%; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; }
+  .wide .picture { order: -1; height: 100%; }
+  .wide .picture :global(img) { height: 100%; object-fit: cover; object-position: 80% 50%; }
+
+  .phone { flex-grow: 1.5; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); background: #fff8f3; }
+  .phone .picture { overflow: hidden; height: 0; min-height: 100%; }
+  .phone .picture :global(img) { min-height: 100%; object-fit: cover; object-position: top; }
+
+  @media (max-width: 900px) {
+    article { flex-basis: 100%; }
+    .wide, .phone { grid-template-columns: minmax(0, 1fr); }
+    .phone .picture { height: 330px; min-height: 0; padding: 0 60px; }
+    .phone .picture :global(img) { min-height: 0; }
+  }
+</style>

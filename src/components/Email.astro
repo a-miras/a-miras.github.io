@@ -1,0 +1,9 @@
+---
+// Writes the address in character codes, so simple spam bots that scan page
+// source are less likely to find it. It looks and works like a normal link.
+interface Props { user: string; domain: string }
+const address = `${Astro.props.user}@${Astro.props.domain}`;
+const encode = (text: string) => [...text].map((c) => `&#${c.charCodeAt(0)};`).join('');
+const link = `<a href="${encode(`mailto:${address}`)}">${encode(address)}</a>`;
+---
+<Fragment set:html={link} />

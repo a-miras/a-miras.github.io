@@ -1,0 +1,13 @@
+---
+interface Props { parts: { name: string; done: boolean }[] }
+const { parts } = Astro.props;
+---
+{parts.length > 0 && (
+  <ul class="parts" aria-label="Progress">
+    {parts.map((part) => <li>{part.name}<span class:list={{ done: part.done }}>{part.done ? 'Written' : 'Next'}</span></li>)}
+  </ul>
+)}
+
+<style>
+  ul { margin-top: 18px; }
+</style>

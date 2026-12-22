@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import ProjectWindow from '../components/ProjectWindow.astro';
+import Email from '../components/Email.astro';
+import portrait from '../assets/angel-portrait.webp';
+import { site } from '../site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const jobs = await Promise.all(
+  (await getCollection('jobs')).sort((a, b) => a.data.order - b.data.order)
+    .map(async (job) => ({ ...job.data, Content: (await render(job)).Content })),
+);
+---
+<Page>
+  <Hero />
+  <main id="main">
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">{projects.map((project) => <ProjectWindow project={project} />)}</div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ul class="window jobs">
+        {jobs.map(({ title, org, start, end, Content }) => (
+          <li>
+            <h3>{title}, {org}</h3>
+            <p class="dates">{start} to {end}</p>
+            <Content />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="about">
+      <div class="window about">
+        <Image src={portrait} alt="Angel Miras in a navy blazer under a white archway." widths={[330, 660, 752]} sizes="(max-width: 900px) 92vw, 330px" />
+        <div class="text">
+          <h2>About me</h2>
+          {site.about.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    {site.emails.map(({ user, domain, note }) => <p><Email user={user} domain={domain} />{note && ` (${note})`}</p>)}
+    <p class="links"><a href={site.resume} download>Resume</a><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a></p>
+  </footer>
+</Page>
+
+<style>
+  section { max-width: 1200px; margin: auto; padding: 90px 32px 0; }
+  h2 { font-size: clamp(29px, 5vw, 62px); font-weight: 900; }
+  section > h2 { margin-bottom: 30px; }
+  .projects { display: flex; flex-wrap: wrap; gap: 28px; }
+
+  .jobs { display: grid; grid-template-columns: 1fr 1fr; }
+  .jobs li { padding: 30px 36px; }
+  .jobs h3 { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+  .dates { margin-top: 6px; color: var(--grey); }
+
+  .about { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: center; font-size: 19px; }
+  .about :global(img) { width: 100%; }
+
+  footer { max-width: 1200px; margin: auto; padding: 100px 32px 150px; font-size: 20px; }
+  footer h2 { margin-bottom: 22px; font-size: clamp(38px, 8vw, 104px); }
+  footer p { margin-top: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 16px; }
+
+  @media (max-width: 900px) {
+    section { padding: 64px 20px 0; }
+    .jobs, .about { grid-template-columns: minmax(0, 1fr); }
+    .jobs li { padding: 22px 24px; }
+    footer { padding: 70px 20px 120px; }
+  }
+</style>

@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --night: #030b36;
+  --ink: #080d24;
+  --grey: #4a5170;
+  --blue: #1238d6;
+  --gold: #f3b24a;
+  --display: 'Unbounded Variable', sans-serif;
+  --body: 'Onest Variable', sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--night);
+  color: #fff;
+  font: 17px/1.55 var(--body);
+}
+h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 12px 0 0; max-width: 60ch; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+#wallpaper { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100lvh; }
+
+.skip { position: fixed; top: -80px; left: 16px; z-index: 99; padding: 12px 18px; background: #fff; color: var(--ink); }
+.skip:focus { top: 16px; }
+
+/* The menu at the bottom, like a dock */
+.dock {
+  position: fixed; bottom: 16px; left: 50%; z-index: 60; translate: -50% 0;
+  display: flex; gap: 26px; padding: 5px 24px;
+  background: #09103a; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 20px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.5);
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.dock a { padding: 9px 0; text-decoration: none; }
+.dock a:hover { text-decoration: underline; }
+
+/* White boxes that look like open app windows */
+.window {
+  position: relative; overflow: hidden; padding-top: 40px; border-radius: 14px;
+  background: #fff; color: var(--ink);
+  box-shadow: 0 34px 70px -20px rgb(0 2 30 / 0.75);
+}
+.window::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 40px;
+  background: #e6eaf6 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="112" height="40"><path d="M14 20h11M52 15h10v10H52zM90 15l10 10M100 15L90 25" fill="none" stroke="black" stroke-width="1.2"/></svg>') right / 112px no-repeat;
+}
+.window a { color: var(--blue); }
+.window :focus-visible { outline-color: var(--blue); }
+.text { padding: 32px 36px 38px; }
+.tech { color: var(--grey); }
+
+.parts li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; }
+.parts span { color: var(--grey); }
+.parts .done { color: var(--blue); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .dock { bottom: 10px; gap: 16px; padding: 3px 18px; font-size: 14px; }
+  .text { padding: 26px 24px; }
+}
+@media (max-width: 350px) {
+  .dock { gap: 11px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .dock, #wallpaper { display: none; }
+}

@@ -1,0 +1,192 @@
+/* The widgets. Same shape and dark material as the Desktop Widgets app. */
+.w {
+  --a: #5b8cff;
+  rotate: var(--tilt, 0deg);
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 25px;
+  padding: 15px;
+  color: #fff;
+  overflow: hidden;
+  font: 500 13px/1.25 "Inter Variable","Segoe UI",sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+  background: linear-gradient(165deg,#34363d,#1b1c20 55%,#141518);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.3),0 22px 44px -14px rgba(0,0,0,.6);
+}
+.w:active {
+  cursor: grabbing;
+}
+.w.wide {
+  grid-column: span 2;
+  aspect-ratio: 328/157;
+}
+.w:focus-visible,.w button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.w b,.w i,.w small,.w p,.w span {
+  font-style: normal;
+  margin: 0;
+  max-width: none;
+}
+.w small {
+  color: #aeb2bb;
+  font-size: 12px;
+  font-weight: 500;
+}
+.w .title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.w .icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 5.5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--a);
+}
+.w .icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.w-clock {
+  padding: 9px;
+}
+.w-clock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.w-kalshi {
+  text-align: center;
+}
+.w-kalshi svg {
+  display: block;
+  width: 66%;
+  margin: 1px auto 7px;
+}
+.w-kalshi b {
+  display: block;
+  font-weight: 600;
+}
+.w-size .row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+.w-size .row+.row {
+  margin-top: 8px;
+}
+.w-size .row b {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.w-size .bar {
+  height: 15px;
+  border-radius: 5px;
+  background: #4a4d56;
+}
+.w-size .new {
+  background: var(--a);
+  width: 2.7%;
+  min-width: 5px;
+}
+.w-size small {
+  position: absolute;
+  left: 15px;
+  bottom: 13px;
+}
+.w-nestor {
+  background: linear-gradient(165deg,#fffaf6,#f6e8df);
+  color: #2a1408;
+  --a: #a8430a;
+  display: flex;
+  flex-direction: column;
+}
+.w-nestor small {
+  color: #75513f;
+}
+.w-nestor .row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.w-nestor .wave {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.w-nestor .wave i {
+  flex: 1;
+  border-radius: 4px;
+  background: #d9a589;
+  height: var(--h);
+}
+.w-nestor button {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #a8430a;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 12px -3px rgba(168,67,10,.6),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.w-nestor button svg {
+  width: 21px;
+}
+.w-nestor.on .wave i {
+  background: #a8430a;
+  animation: wv .7s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes wv {
+  to {
+    transform: scaleY(.3);
+  }
+}
+.ws {
+  display: grid;
+  grid-template-columns: repeat(2,157px);
+  gap: 14px;
+}
+@media (max-width:900px) {
+  .w {
+    touch-action: auto;
+    cursor: default;
+  }
+  .ws {
+    grid-template-columns: repeat(2,minmax(0,165px));
+  }
+}
+@media (max-width:350px) {
+  .w {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .w-nestor.on .wave i {
+    animation: none;
+  }
+}

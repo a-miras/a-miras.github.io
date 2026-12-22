@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+const bars = Array.from({ length: 30 }, (_, i) => ({
+  height: 18 + Math.round(78 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))),
+  delay: ((i * 37) % 70) / 100,
+}));
+---
+<div class="w wide w-nestor" style="--tilt: 2deg" tabindex="0" role="group" aria-label="Nestor demo widget">
+  <span class="title"><span class="icon"><Icon name="mic" /></span>Nestor</span>
+  <div class="row">
+    <span class="wave" aria-hidden="true">{bars.map((b) => <i style={`--h:${b.height}%;--d:-${b.delay}s`} />)}</span>
+    <button type="button" aria-label="Play the Nestor demo"><Icon name="mic" /></button>
+  </div>
+  <small class="message" aria-live="polite">Tap to record your day</small>
+</div>
